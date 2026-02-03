@@ -64,9 +64,7 @@
       margin-top: 25px;
     }
 
-    /* CONTENITORE IMMAGINI (INIZIALMENTE NASCOSTO) */
     .immagini {
-      display: none;
       margin-top: 25px;
       justify-content: center;
       align-items: flex-end;
@@ -92,15 +90,6 @@
       margin-bottom: 8px;
       box-shadow: 0 5px 10px rgba(0,0,0,0.15);
     }
-
-    .nuvoletta::after {
-      content: "";
-      position: absolute;
-      margin-left: -10px;
-      border-width: 10px 10px 0;
-      border-style: solid;
-      border-color: #fff transparent;
-    }
   </style>
 </head>
 
@@ -123,7 +112,8 @@
 
     <div id="risultato"></div>
 
-    <div class="immagini" id="immaginiAmore">
+    <!-- NASCOSTO FINO AL CLICK -->
+    <div class="immagini" id="immaginiAmore" style="display:none;">
       <img src="miso-topo.png" alt="Miso con il topino">
 
       <div class="personaggio">
@@ -138,8 +128,7 @@
       document.getElementById("risultato").innerHTML =
         "🎉🎉🎉 EVVIVAAAA 🎉🎉🎉<br>SEI IL MIO VALENTINOOOO 😻💘";
 
-      const immagini = document.getElementById("immaginiAmore");
-      immagini.style.display = "flex";
+      document.getElementById("immaginiAmore").style.display = "flex";
     }
 
     const noButton = document.getElementById("no");
