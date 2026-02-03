@@ -32,7 +32,7 @@
       background: white;
       border-radius: 25px;
       padding: 30px;
-      max-width: 500px;
+      max-width: 600px;
       margin: auto;
       box-shadow: 0 10px 20px rgba(0,0,0,0.2);
       position: relative;
@@ -64,11 +64,47 @@
       margin-top: 25px;
     }
 
-    #fotoAmore {
+    /* CONTENITORE IMMAGINI */
+    .immagini {
       display: none;
-      margin-top: 20px;
-      max-width: 100%;
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .immagini img {
+      max-width: 220px;
       border-radius: 20px;
+    }
+
+    /* NUVOLETTA */
+    .nuvoletta {
+      position: relative;
+      background: #fff;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 1em;
+      color: #c2185b;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+    }
+
+    .nuvoletta::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: #fff transparent;
+    }
+
+    .personaggio {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
   </style>
 </head>
@@ -93,11 +129,17 @@
 
     <div id="risultato"></div>
 
-    <img
-      id="fotoAmore"
-      src="miso-topo.png"
-      alt="Miso con il topino"
-    >
+    <!-- IMMAGINI NASCOSTE -->
+    <div class="immagini" id="immaginiAmore">
+
+      <img src="miso-topo.png" alt="Miso con il topino">
+
+      <div class="personaggio">
+        <div class="nuvoletta">ci sono anche io 🥹</div>
+        <img src="anche-io.png" alt="Ci sono anche io">
+      </div>
+
+    </div>
   </div>
 
   <script>
@@ -105,7 +147,7 @@
       document.getElementById("risultato").innerHTML =
         "🎉🎉🎉 EVVIVAAAA 🎉🎉🎉<br>🐱💖🐭💖🐱💖🐭<br>SEI IL MIO VALENTINOOOO 😻💘";
 
-      document.getElementById("fotoAmore").style.display = "block";
+      document.getElementById("immaginiAmore").style.display = "flex";
     }
 
     const noButton = document.getElementById("no");
