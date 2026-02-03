@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>💖 Vuoi essere il mio Valentino? 💖</title>
+
   <style>
     body {
       background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
@@ -37,12 +38,6 @@
       position: relative;
     }
 
-    img {
-      max-width: 100%;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-
     button {
       font-size: 1.3em;
       padding: 15px 30px;
@@ -68,8 +63,16 @@
       font-size: 1.6em;
       margin-top: 25px;
     }
+
+    #fotoAmore {
+      display: none;
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 20px;
+    }
   </style>
 </head>
+
 <body>
 
   <h1>💖💖💖 Ciao Amore 💖💖💖</h1>
@@ -83,21 +86,26 @@
       ha una domanda IMPORTANTISSIMA 💌
     </p>
 
-    <!-- Se vuoi inserire l'immagine dolce del gattino con il topolino, usa questo tag:
-    <img src="gatto_topo.png" alt="Miso con topolino"> -->
-
     <h2>Vuoi essere il mio Valentino? 🥰💘</h2>
 
     <button onclick="si()">SI 💖</button>
     <button id="no">NO 😈</button>
 
     <div id="risultato"></div>
+
+    <img
+      id="fotoAmore"
+      src="miso-topo.png"
+      alt="Miso con il topino"
+    >
   </div>
 
   <script>
     function si() {
       document.getElementById("risultato").innerHTML =
         "🎉🎉🎉 EVVIVAAAA 🎉🎉🎉<br>🐱💖🐭💖🐱💖🐭<br>SEI IL MIO VALENTINOOOO 😻💘";
+
+      document.getElementById("fotoAmore").style.display = "block";
     }
 
     const noButton = document.getElementById("no");
