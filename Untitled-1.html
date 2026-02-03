@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Vuoi essere il mio Valentino? 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      padding: 40px;
+      color: #c2185b;
+    }
+
+    h1 {
+      font-size: 3em;
+    }
+
+    .emoji {
+      font-size: 3.5em;
+      margin: 20px 0;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .box {
+      background: white;
+      border-radius: 25px;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    button {
+      font-size: 1.3em;
+      padding: 15px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background-color: #ff69b4;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      position: absolute;
+      background-color: #aaa;
+    }
+
+    #risultato {
+      font-size: 1.6em;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖💖💖 Ciao Amore 💖💖💖</h1>
+
+  <div class="emoji">🐱💖🐭</div>
+
+  <div class="box">
+    <p>
+      Un gattino 🐱 che fa le fusa  
+      <br>
+      e un topino 🐭 super innamorato  
+      <br><br>
+      hanno una domanda IMPORTANTISSIMA 💌
+    </p>
+
+    <h2>Vuoi essere il mio Valentino? 🥰💘</h2>
+
+    <button onclick="si()">SI 💖</button>
+    <button id="no">NO 😈</button>
+
+    <div id="risultato"></div>
+  </div>
+
+  <script>
+    function si() {
+      document.getElementById("risultato").innerHTML =
+        "🎉🎉🎉 EVVIVAAAA 🎉🎉🎉<br>🐱💖🐭💖🐱💖🐭<br>SEI IL MIO VALENTINOOOO 😻💘";
+    }
+
+    const noButton = document.getElementById("no");
+    const box = document.querySelector(".box");
+
+    noButton.addEventListener("mouseover", () => {
+      const boxRect = box.getBoundingClientRect();
+      const maxX = boxRect.width - noButton.offsetWidth;
+      const maxY = boxRect.height - noButton.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
